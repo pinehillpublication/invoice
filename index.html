@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d35">
+<title>Pinehill Publications | Invoice Studio</title>
+<style>
+:root{
+  --navy:#101d35;--navy2:#1b2d4d;--navy3:#27436b;
+  --gold:#c7a45b;--gold2:#ead7a5;--gold3:#f7f0e0;
+  --ink:#202938;--muted:#687386;--line:#e5e9ef;--bg:#f3f5f8;
+  --green:#16845b;--wa:#25d366;--red:#b54747;
+  --r:16px;--shadow:0 10px 30px #15243a12;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);min-height:100vh;
+  font-family:Inter,'Segoe UI',Arial,sans-serif;
+  background:
+    radial-gradient(900px 520px at 8% -8%,#e6edfb 0%,transparent 60%),
+    radial-gradient(760px 480px at 102% -6%,#f8f0de 0%,transparent 55%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+header{
+  position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(115deg,#0c1730 0%,#1b2d4d 38%,#27436b 68%,#0e1a30 100%);
+  background-size:220% 220%;
+  animation:headerShift 18s ease-in-out infinite;
+  padding:22px max(20px,calc((100% - 1200px)/2));
+  display:flex;align-items:center;gap:18px;
+  box-shadow:0 8px 26px #14233a33;
+}
+header::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--gold2),var(--gold),transparent);
+  background-size:200% 100%;animation:shimmer 5s linear infinite;
+}
+@keyframes headerShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes shimmer{from{background-position:-200% 0}to{background-position:200% 0}}
+header img{width:92px;height:66px;object-fit:contain;background:#fff;border-radius:10px;padding:5px;box-shadow:0 6px 18px #0006;animation:fadeUp .6s both}
+header h1{font-family:Georgia,'Times New Roman',serif;font-size:25px;letter-spacing:.5px;margin:0;color:var(--gold2);animation:fadeUp .6s .05s both}
+header p{margin:5px 0 0;color:#cfd8e8;font-size:11px;letter-spacing:1.6px;animation:fadeUp .6s .1s both}
+header .hdr-badge{
+  margin-left:auto;font-size:10px;letter-spacing:1.4px;color:var(--gold2);
+  border:1px solid #c7a45b66;padding:7px 13px;border-radius:999px;
+  background:#ffffff0d;backdrop-filter:blur(4px);animation:fadeUp .6s .15s both;
+}
+.wrap{max-width:1200px;margin:24px auto;padding:0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);gap:20px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);animation:fadeUp .55s cubic-bezier(.22,.8,.3,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;animation:fadeUp .5s both}
+.tabs button{position:relative;background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:0 2px 6px #15243a08}
+.tabs button:hover{transform:translateY(-2px);box-shadow:0 8px 18px #15243a14;border-color:#c7a45b66}
+.tabs button.active{background:linear-gradient(135deg,var(--navy),var(--navy3));color:#fff;border-color:transparent;box-shadow:0 8px 20px #101d3540}
+.tabs button.active::after{content:"";position:absolute;left:50%;bottom:-5px;width:22px;height:3px;border-radius:3px;background:var(--gold);transform:translateX(-50%)}
+button,.btn{
+  border:0;border-radius:10px;padding:11px 16px;font-weight:650;cursor:pointer;font-size:13px;
+  background:var(--navy);color:#fff;font-family:inherit;
+  transition:transform .18s cubic-bezier(.22,.8,.3,1),box-shadow .22s,background .22s,filter .2s;
+  will-change:transform;
+}
+button:hover{transform:translateY(-2px);box-shadow:0 10px 22px #15243a1f}
+button:active{transform:translateY(0) scale(.985)}
+button:focus-visible{outline:3px solid #c7a45b66;outline-offset:2px}
+button.secondary{background:#eaeff6;color:var(--navy)}
+button.secondary:hover{background:#e0e8f3}
+button.gold{background:linear-gradient(135deg,#c7a45b,#e2c88c);color:#1a2438}
+button.wa{background:linear-gradient(135deg,#1faa53,#25d366);color:#fff;box-shadow:0 8px 18px #25d36633}
+button.email{background:linear-gradient(135deg,#2a5cc8,#4a86f7);color:#fff;box-shadow:0 8px 18px #2a5cc833}
+button.danger{background:#fff0f0;color:var(--red)}
+button.danger:hover{background:#ffe2e2}
+button.sm{padding:8px 12px;font-size:12px}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+button.shine{position:relative;overflow:hidden}
+button.shine::after{content:"";position:absolute;top:0;bottom:0;left:-140%;width:55%;
+  background:linear-gradient(100deg,transparent,#ffffffb3,transparent);transform:skewX(-20deg);pointer-events:none}
+button.shine:hover::after{animation:shine .9s ease}
+@keyframes shine{from{left:-140%}to{left:160%}}
+h2{font-size:17px;margin:0 0 15px;color:var(--navy);display:flex;align-items:center;gap:9px}
+h2::before{content:"";width:4px;height:17px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--gold2))}
+h3{font-size:12px;margin:22px 0 12px;color:var(--navy);letter-spacing:.6px;text-transform:uppercase;
+  border-bottom:1px solid var(--line);padding-bottom:9px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.full{grid-column:1/-1}
+label{font-size:10.5px;color:var(--muted);font-weight:800;letter-spacing:.5px;transition:color .2s}
+.field:focus-within label{color:#a8843c}
+input,textarea,select{
+  width:100%;border:1px solid #dce2ea;border-radius:9px;padding:10px 11px;
+  font:13px Arial,inherit;color:var(--ink);background:#fff;outline:none;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+input:hover,textarea:hover,select:hover{border-color:#cdd6e2}
+input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c7a45b22;background:#fffdf8}
+textarea{min-height:65px;resize:vertical}
+.items{width:100%;border-collapse:collapse;margin-top:8px}
+.items th{font-size:10px;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 5px;border-bottom:1px solid var(--line);letter-spacing:.4px}
+.items td{padding:6px 4px;border-bottom:1px solid var(--line)}
+.items tbody tr{animation:fadeUp .28s both;transition:background .2s}
+.items tbody tr:hover{background:#fbf8f1}
+.items input{padding:8px 6px;min-width:0}
+.items .desc{min-width:120px}
+.items .num{width:76px}
+.items .amount{font-size:12px;font-weight:700;white-space:nowrap}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.note{font-size:11px;color:var(--muted);line-height:1.55}
+.pdf-status{
+  display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted);
+  background:#f4f6fa;border:1px solid var(--line);padding:8px 13px;border-radius:999px;transition:all .3s;
+}
+.pdf-status.ready{color:#0f6b48;background:#eafaf2;border-color:#bfe9d5}
+.pdf-status.preparing{color:#8a6a26;background:#fdf6e6;border-color:#efdfb8}
+.pdf-status.error{color:var(--red);background:#fdeeee;border-color:#f3cccc}
+.spinner{width:11px;height:11px;border:2px solid #c7a45b55;border-top-color:#c7a45b;border-radius:50%;display:inline-block;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.preview{background:#fff;border:1px solid #dfe4eb;border-radius:6px;padding:34px;min-height:700px;
+  box-shadow:0 8px 30px #14233a12;transition:box-shadow .35s}
+.preview:hover{box-shadow:0 16px 46px #14233a1c}
+.inv-top{display:flex;justify-content:space-between;gap:15px;border-bottom:3px solid var(--gold);padding-bottom:18px}
+.brand{display:flex;gap:13px;align-items:center}
+.brand img{width:110px;height:76px;object-fit:contain}
+.brandname{font:bold 21px Georgia,serif;color:var(--navy)}
+.tag{font-size:9px;letter-spacing:1.5px;color:#8b713d;margin-top:4px}
+.inv-title{text-align:right}
+.inv-title h2{font:bold 26px Georgia,serif;letter-spacing:1px;margin:5px 0;color:var(--navy);display:block}
+.inv-title h2::before{display:none}
+.inv-title div{font-size:11px;color:var(--muted);margin-top:5px}
+.meta{display:flex;gap:20px;padding:22px 0;flex-wrap:wrap}
+.meta>div{flex:1 1 0;min-width:200px}
+.kicker{font-size:9px;letter-spacing:1.2px;color:#96783e;font-weight:bold;margin-bottom:7px}
+.meta strong{font-size:13px}
+.meta p{font-size:11px;line-height:1.6;margin:5px 0;color:#4c5869;white-space:pre-line}
+.preview table{width:100%;border-collapse:collapse;margin:10px 0 20px}
+.preview th{background:var(--navy);color:#fff;text-align:left;font-size:10px;padding:10px 8px;letter-spacing:.5px}
+.preview td{font-size:11px;padding:11px 8px;border-bottom:1px solid #e8ebf0}
+.right{text-align:right}
+.totals{width:260px;margin-left:auto}
+.totals div{display:flex;justify-content:space-between;padding:6px 0;font-size:11px}
+.totals span,.totals strong{display:inline-block}
+.totals .grand{border-top:2px solid var(--gold);margin-top:5px;padding-top:12px;font-size:16px;font-weight:bold;color:var(--navy)}
+.bump{animation:bump .45s cubic-bezier(.22,.8,.3,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.07);color:#16845b}100%{transform:scale(1)}}
+.amountwords{font-size:10px;color:#596477;margin-top:15px}
+.terms{border-top:1px solid #e6e9ef;margin-top:22px;padding-top:13px;font-size:10px;color:#667184;line-height:1.6}
+.thank{text-align:center;color:#9a7a3e;font:italic 13px Georgia,serif;margin-top:24px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.stat{background:#fff;padding:15px;border-radius:12px;border:1px solid var(--line);transition:transform .22s,box-shadow .22s;animation:fadeUp .5s both}
+.stat:hover{transform:translateY(-3px);box-shadow:0 12px 26px #15243a14}
+.stat span{font-size:11px;color:var(--muted)}
+.stat strong{display:block;font-size:21px;color:var(--navy);margin-top:7px}
+.history{width:100%;border-collapse:collapse}
+.history th,.history td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);font-size:12px}
+.history th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.5px}
+.history tbody tr{transition:background .2s}
+.history tbody tr:hover{background:#fafbfe}
+.history .due{color:var(--red);font-weight:700}
+.history .clear{color:var(--green);font-weight:700}
+.pill{display:inline-block;font-size:10px;padding:3px 9px;border-radius:999px;background:#eef2f8;color:var(--navy2);font-weight:700;letter-spacing:.3px}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap}
+.empty{text-align:center;color:var(--muted);padding:22px!important}
+#toastStack{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:9999;max-width:min(390px,calc(100vw - 36px))}
+.toast{
+  display:flex;gap:10px;align-items:flex-start;background:#101d35;color:#fff;
+  padding:13px 15px;border-radius:12px;font-size:12.5px;line-height:1.5;
+  box-shadow:0 16px 40px #101d3555;border-left:4px solid var(--gold);
+  transform:translateY(14px) scale(.98);opacity:0;
+  transition:transform .32s cubic-bezier(.22,.8,.3,1),opacity .32s;
+}
+.toast.show{transform:none;opacity:1}
+.toast.success{border-left-color:#25d366}
+.toast.error{border-left-color:#e06060}
+.toast.warn{border-left-color:#e0b24a}
+.toast .ic{font-size:14px;line-height:1.2}
+.hidden{display:none!important}
+@media(max-width:850px){
+  .grid{grid-template-columns:1fr}
+  .preview{padding:20px;min-height:0}
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+  .fields{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .preview{padding:13px}
+  .brand img{width:75px}
+  .brandname{font-size:16px}
+  .inv-title h2{font-size:20px}
+  .items .num{width:58px}
+  .items input{font-size:11px;padding:7px 3px}
+  header .hdr-badge{display:none}
+  .meta{flex-direction:column;gap:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+@media print{
+  body{background:#fff}
+  .no-print,header,.tabs,.form-panel,#toastStack,.pdf-status{display:none!important}
+  .wrap{margin:0;padding:0;max-width:none}
+  .grid{display:block}
+  .preview{border:0;box-shadow:none;padding:12mm;min-height:0}
+  .preview table th{background:var(--navy)!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .inv-top,.meta>div,.preview table tr,.totals,.terms{break-inside:avoid;page-break-inside:avoid}
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <img src="https://iili.io/CFS865N.png" alt="Pinehill Publications logo" onerror="this.style.display='none'">
+  <div>
+    <h1>Pinehill Publications</h1>
+    <p>INVOICE STUDIO · LUXURY EDITION</p>
+  </div>
+  <div class="hdr-badge">SECURE · LOCAL · PRINT READY</div>
+</header>
+
+<div class="wrap">
+  <div class="tabs no-print">
+    <button data-tab="create" class="active" onclick="showTab('create')">✍️ Create invoice</button>
+    <button data-tab="history" class="secondary" onclick="showTab('history')">🗂️ Invoice history</button>
+    <button data-tab="settings" class="secondary" onclick="showTab('settings')">⚙️ Business settings</button>
+    <button class="secondary" onclick="exportCSV()">⬇️ Export CSV backup</button>
+  </div>
+
+  <section id="createTab">
+    <div class="grid">
+      <div class="panel form-panel">
+        <h2>Create professional invoice</h2>
+
+        <div class="fields">
+          <div class="field">
+            <label>DOCUMENT TYPE</label>
+            <select id="docType"><option>Invoice</option><option>Quotation</option><option>Payment Receipt</option></select>
+          </div>
+          <div class="field">
+            <label>INVOICE / DOCUMENT NUMBER</label>
+            <input id="docNo" placeholder="PH-2026-001">
+          </div>
+          <div class="field"><label>DATE</label><input type="date" id="docDate"></div>
+          <div class="field"><label>DUE DATE (OPTIONAL)</label><input type="date" id="dueDate"></div>
+        </div>
+
+        <h3>Customer details</h3>
+        <div class="fields">
+          <div class="field"><label>CUSTOMER / AUTHOR NAME *</label><input id="customer" placeholder="Author or customer name"></div>
+          <div class="field"><label>CUSTOMER WHATSAPP (WITH COUNTRY CODE)</label><input id="phone" placeholder="919XXXXXXXXX"></div>
+          <div class="field full"><label>EMAIL</label><input id="email" type="email" placeholder="customer@email.com"></div>
+          <div class="field full"><label>BILLING ADDRESS</label><textarea id="custAddress" placeholder="Customer address"></textarea></div>
+        </div>
+
+        <h3>Services / products</h3>
+        <table class="items" id="itemEditor">
+          <thead>
+            <tr>
+              <th style="width:42%">Description</th><th>Qty</th><th>Rate (₹)</th><th>Amount</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="itemRows"></tbody>
+        </table>
+        <div class="actions"><button class="secondary" onclick="addItem()">＋ Add item</button></div>
+
+        <h3>Payment and adjustments</h3>
+        <div class="fields">
+          <div class="field"><label>DISCOUNT (₹)</label><input type="number" min="0" id="discount" value="0" oninput="touch()"></div>
+          <div class="field"><label>AMOUNT RECEIVED (₹)</label><input type="number" min="0" id="paid" value="0" oninput="touch()"></div>
+          <div class="field">
+            <label>PAYMENT MODE</label>
+            <select id="payMode"><option>UPI</option><option>Bank Transfer</option><option>Cash</option><option>Card</option><option>Other</option><option>Not received</option></select>
+          </div>
+          <div class="field"><label>PAYMENT REFERENCE (OPTIONAL)</label><input id="payRef" placeholder="Transaction ID"></div>
+          <div class="field full"><label>NOTES / TERMS</label><textarea id="notes">Please contact Pinehill Publications for any clarification regarding this document.</textarea></div>
+        </div>
+
+        <p class="note">GST is not charged. Pinehill Publications has indicated that it is not currently GST registered. Do not add GST or display a GSTIN. Confirm applicable invoice wording with your accountant.</p>
+
+        <div class="actions">
+          <button class="shine" onclick="saveDocument()">💾 Save document</button>
+          <button class="gold shine" onclick="window.print()">🖨️ Print / Save PDF</button>
+          <button class="wa shine" onclick="sendBillWhatsApp()">📲 Send Bill on WhatsApp</button>
+          <button class="email shine" onclick="sendInvoiceEmail()">📧 Send by Email</button>
+          <button class="secondary" onclick="sendPaymentReminder()">🔔 Send Payment Reminder</button>
+          <button class="secondary" onclick="downloadPDF()">⬇️ Download PDF</button>
+          <button class="secondary" onclick="newDocument()">🆕 New / Clear</button>
+        </div>
+        <div class="actions" style="margin-top:12px">
+          <span id="pdfStatus" class="pdf-status">● Fill details to prepare PDF</span>
+        </div>
+        <p class="note" style="margin-top:8px">
+          <strong>Email:</strong> the invoice PDF is downloaded automatically and your mail app opens with the full email pre‑filled (subject, greeting, summary, and the complete publication‑house block after “Warm regards”). Attach the downloaded PDF and press Send.
+          <br>
+          <strong>WhatsApp:</strong> where your device supports file sharing, the share sheet opens with the PDF and message — pick WhatsApp. Otherwise the PDF is downloaded and the WhatsApp chat opens with the message pre‑filled; WhatsApp links cannot attach files, so attach the downloaded PDF manually and press Send.
+        </p>
+      </div>
+
+      <div>
+        <div class="preview" id="invoicePreview">
+          <div class="inv-top">
+            <div class="brand">
+              <img src="https://iili.io/CFS865N.png" alt="Logo">
+              <div>
+                <div class="brandname" id="pBrand">Pinehill Publications</div>
+                <div class="tag">BOOKS · IDEAS · KNOWLEDGE</div>
+              </div>
+            </div>
+            <div class="inv-title">
+              <h2 id="pType">INVOICE</h2>
+              <div id="pNo">PH-2026-001</div>
+              <div id="pDate"></div>
+            </div>
+          </div>
+
+          <div class="meta">
+            <div>
+              <div class="kicker">BILL TO</div>
+              <strong id="pCustomer">Customer / Author Name</strong>
+              <p id="pCustomerDetails">Address and contact details</p>
+            </div>
+            <div>
+              <div class="kicker">FROM</div>
+              <strong id="pFromName">Pinehill Publications</strong>
+              <p id="pBusinessAddress">Shaheen Bagh, Jamia Nagar,<br>New Delhi – 110025</p>
+              <p id="pBusinessContact">info@pinehillpublications.com</p>
+            </div>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th style="width:55%">DESCRIPTION</th>
+                <th class="right">QTY</th>
+                <th class="right">RATE</th>
+                <th class="right">AMOUNT</th>
+              </tr>
+            </thead>
+            <tbody id="pItems"></tbody>
+          </table>
+
+          <div class="totals">
+            <div><span>Subtotal</span><strong id="pSubtotal">₹0.00</strong></div>
+            <div><span>Discount</span><strong id="pDiscount">₹0.00</strong></div>
+            <div class="grand"><span>Total</span><span id="pTotal">₹0.00</span></div>
+            <div><span>Amount received</span><strong id="pPaid">₹0.00</strong></div>
+            <div><span>Balance due</span><strong id="pBalance">₹0.00</strong></div>
+          </div>
+
+          <div class="amountwords" id="pWords"></div>
+          <div class="terms">
+            <strong>Payment / Notes</strong><br>
+            <span id="pPayment">Payment mode: UPI</span><br>
+            <span id="pNotes">Thank you for choosing Pinehill Publications.</span><br><br>
+            GST has not been charged on this document.
+          </div>
+          <div class="thank" id="pThanks">Thank you for choosing Pinehill Publications.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="historyTab" class="hidden">
+    <div class="stats">
+      <div class="stat"><span>Documents saved</span><strong id="statCount">0</strong></div>
+      <div class="stat"><span>Total billed</span><strong id="statBilled">₹0</strong></div>
+      <div class="stat"><span>Outstanding</span><strong id="statDue">₹0</strong></div>
+    </div>
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">
+        <h2>Saved documents</h2>
+        <button class="secondary" onclick="exportCSV()">⬇️ Download CSV backup</button>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="history">
+          <thead>
+            <tr><th>Number</th><th>Date</th><th>Customer</th><th>Type</th><th>Total</th><th>Balance</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="historyRows"></tbody>
+        </table>
+      </div>
+      <p class="note">Records are stored only in this browser on this device. Export backups regularly. Clearing browser data may permanently remove records.</p>
+    </div>
+  </section>
+
+  <section id="settingsTab" class="hidden">
+    <div class="panel" style="max-width:700px">
+      <h2>Business settings</h2>
+      <div class="fields">
+        <div class="field full"><label>BUSINESS NAME</label><input id="sName" value="Pinehill Publications"></div>
+        <div class="field full"><label>LOGO IMAGE URL</label><input id="sLogo" value="https://iili.io/CFS865N.png"></div>
+        <div class="field full"><label>OR UPLOAD LOGO FROM THIS DEVICE (EMBEDS DIRECTLY — MOST RELIABLE FOR PDF)</label>
+          <input type="file" id="sLogoFile" accept="image/*" onchange="uploadLogo(this)">
+          <div class="actions" style="margin-top:6px"><button class="secondary sm" onclick="clearUploadedLogo()">Remove uploaded logo</button></div>
+        </div>
+        <div class="field full"><label>BUSINESS ADDRESS</label><textarea id="sAddress">Shaheen Bagh, Jamia Nagar, New Delhi – 110025</textarea></div>
+        <div class="field"><label>PHONE</label><input id="sPhone" value="+91 93105 92616"></div>
+        <div class="field"><label>EMAIL</label><input id="sEmail" value="info@pinehillpublications.com"></div>
+        <div class="field full"><label>WEBSITE</label><input id="sWebsite" value="https://pinehillpublications.com"></div>
+      </div>
+      <div class="actions"><button class="gold shine" onclick="saveSettings()">💾 Save business settings</button></div>
+      <p class="note">Your logo URL is used in the invoice preview and print/PDF output. Keep the image publicly accessible. Some image hosts do not allow their images to be embedded into a PDF; if the PDF shows no logo, upload the logo file here instead.</p>
+    </div>
+  </section>
+</div>
+
+<div id="toastStack" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   STORAGE + HELPERS
+   ============================================================ */
+const KEY = 'pinehill_invoice_records_v2';
+const SETTINGS = 'pinehill_invoice_settings_v2';
+const defaults = {
+  name:'Pinehill Publications',
+  logo:'https://iili.io/CFS865N.png',
+  address:'Shaheen Bagh, Jamia Nagar, New Delhi – 110025',
+  phone:'+91 93105 92616',
+  email:'info@pinehillpublications.com',
+  website:'https://pinehillpublications.com'
+};
+
+let settings = {...defaults, ...JSON.parse(localStorage.getItem(SETTINGS) || '{}')};
+let records  = JSON.parse(localStorage.getItem(KEY) || '[]');
+
+const $ = id => document.getElementById(id);
+const money = n => '₹' + (Number(n) || 0).toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2});
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function dateToday(){
+  const d = new Date();
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+}
+function fmtDate(d){
+  if(!d) return '—';
+  const dt = new Date(d + 'T00:00:00');
+  if(isNaN(dt)) return d;
+  return dt.toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'});
+}
+function raf2(){ return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }
+function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+
+function toast(message, type='info', ms=4200){
+  const stack = $('toastStack');
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  const icon = type === 'success' ? '✅' : type === 'error' ? '⚠️' : type === 'warn' ? '🔔' : 'ℹ️';
+  el.innerHTML = `<span class="ic">${icon}</span><span>${esc(message)}</span>`;
+  stack.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('show'));
+  setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 340); }, ms);
+}
+
+/* ============================================================
+   ITEM EDITOR
+   ============================================================ */
+function addItem(desc='', qty=1, rate=0){
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><input class="desc" placeholder="Service / product" value="${esc(desc)}" oninput="touch()"></td>
+    <td><input class="num qty" type="number" min="0" step="any" value="${qty}" oninput="touch()"></td>
+    <td><input class="num rate" type="number" min="0" step="any" value="${rate}" oninput="touch()"></td>
+    <td class="amount">₹0.00</td>
+    <td><button class="danger sm" title="Remove item" onclick="removeRow(this)">✕</button></td>`;
+  $('itemRows').appendChild(tr);
+  touch();
+}
+function removeRow(btn){
+  const row = btn.closest('tr');
+  row.style.transition = 'opacity .18s, transform .18s';
+  row.style.opacity = '0';
+  row.style.transform = 'translateX(-8px)';
+  setTimeout(() => { row.remove(); touch(); }, 180);
+}
+function getItems(){
+  return [...$('itemRows').rows].map(r => ({
+    description: r.querySelector('.desc').value,
+    qty: Number(r.querySelector('.qty').value) || 0,
+    rate: Number(r.querySelector('.rate').value) || 0
+  })).filter(x => x.description || x.rate);
+}
+function totals(){
+  const subtotal = getItems().reduce((a,x) => a + x.qty * x.rate, 0);
+  const discount = Math.max(0, Number($('discount').value) || 0);
+  const total    = Math.max(0, subtotal - discount);
+  const paid     = Math.max(0, Number($('paid').value) || 0);
+  return {subtotal, discount, total, paid, balance: Math.max(0, total - paid)};
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function render(){
+  const t = totals();
+  const items = getItems();
+
+  $('pType').textContent = $('docType').value.toUpperCase();
+  $('pNo').textContent = $('docNo').value || 'Document number';
+  $('pDate').textContent = 'Date: ' + fmtDate($('docDate').value || dateToday())
+    + ($('dueDate').value ? ' · Due: ' + fmtDate($('dueDate').value) : '');
+
+  $('pCustomer').textContent = $('customer').value || 'Customer / Author Name';
+  $('pCustomerDetails').textContent =
+    [$('custAddress').value, $('phone').value, $('email').value].filter(Boolean).join('\n')
+    || 'Address and contact details';
+
+  $('pBrand').textContent = settings.name || 'Pinehill Publications';
+  $('pFromName').textContent = settings.name || 'Pinehill Publications';
+  $('pThanks').textContent = 'Thank you for choosing ' + (settings.name || 'Pinehill Publications') + '.';
+  $('pBusinessAddress').textContent = settings.address;
+  $('pBusinessContact').textContent = [settings.phone, settings.email, settings.website].filter(Boolean).join(' · ');
+
+  $('pItems').innerHTML = items.map(x => `
+    <tr>
+      <td>${esc(x.description || 'Service')}</td>
+      <td class="right">${x.qty}</td>
+      <td class="right">${money(x.rate)}</td>
+      <td class="right">${money(x.qty * x.rate)}</td>
+    </tr>`).join('') || '<tr><td colspan="4">Add services or products to begin.</td></tr>';
+
+  [...$('itemRows').rows].forEach(r => {
+    const q = Number(r.querySelector('.qty').value) || 0;
+    const rt = Number(r.querySelector('.rate').value) || 0;
+    r.querySelector('.amount').textContent = money(q * rt);
+  });
+
+  $('pSubtotal').textContent = money(t.subtotal);
+  $('pDiscount').textContent = money(t.discount);
+  const grand = $('pTotal');
+  const newTotal = money(t.total);
+  if (grand.textContent !== newTotal){
+    grand.textContent = newTotal;
+    grand.classList.remove('bump'); void grand.offsetWidth; grand.classList.add('bump');
+  }
+  $('pPaid').textContent = money(t.paid);
+  $('pBalance').textContent = money(t.balance);
+
+  $('pWords').textContent = 'Amount: ' + numberWords(Math.round(t.total)) + ' rupees only.';
+  $('pPayment').textContent = 'Payment mode: ' + $('payMode').value
+    + ($('payRef').value ? ' · Reference: ' + $('payRef').value : '');
+  $('pNotes').textContent = $('notes').value || '';
+
+  applyLogo();
+}
+function touch(){ render(); schedulePrepare(); }
+
+/* ============================================================
+   NUMBER IN WORDS
+   ============================================================ */
+function numberWords(n){
+  if(n === 0) return 'Zero';
+  const a = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+  const b = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+  function under(x){
+    if(x < 20) return a[x];
+    if(x < 100) return b[Math.floor(x/10)] + (x%10 ? ' ' + a[x%10] : '');
+    if(x < 1000) return a[Math.floor(x/100)] + ' Hundred' + (x%100 ? ' ' + under(x%100) : '');
+    return '';
+  }
+  let parts = [];
+  [['Crore',10000000],['Lakh',100000],['Thousand',1000],['',1]].forEach(([name,v]) => {
+    const q = Math.floor(n / v);
+    if(q){ parts.push(under(q) + (name ? ' ' + name : '')); n %= v; }
+  });
+  return parts.join(' ');
+}
+
+/* ============================================================
+   FORM -> DATA + SAVE
+   ============================================================ */
+function dataFromForm(){
+  const t = totals();
+  return {
+    id: ($('docNo').value || '').trim() || 'PH-' + Date.now(),
+    type: $('docType').value,
+    date: $('docDate').value || dateToday(),
+    dueDate: $('dueDate').value,
+    customer: $('customer').value,
+    phone: $('phone').value,
+    email: $('email').value,
+    address: $('custAddress').value,
+    items: getItems(),
+    subtotal: t.subtotal, discount: t.discount, total: t.total,
+    paid: t.paid, balance: t.balance,
+    payMode: $('payMode').value,
+    payRef: $('payRef').value,
+    notes: $('notes').value
+  };
+}
+
+function saveDocument(){
+  const d = dataFromForm();
+  if(!d.customer.trim()){ toast('Please enter the customer / author name.', 'warn'); return; }
+  if(!d.items.length){ toast('Please add at least one service or product.', 'warn'); return; }
+  const idx = records.findIndex(x => x.id === d.id);
+  if(idx >= 0) records[idx] = d; else records.push(d);
+  localStorage.setItem(KEY, JSON.stringify(records));
+  renderHistory();
+  toast('Document saved in this browser. 💾', 'success');
+}
+
+function loadDocument(id){
+  const d = records.find(x => x.id === id);
+  if(!d) return;
+  newDocument(false);
+  $('docType').value = d.type;
+  $('docNo').value = d.id;
+  $('docDate').value = d.date;
+  $('dueDate').value = d.dueDate || '';
+  $('customer').value = d.customer;
+  $('phone').value = d.phone || '';
+  $('email').value = d.email || '';
+  $('custAddress').value = d.address || '';
+  $('discount').value = d.discount || 0;
+  $('paid').value = d.paid || 0;
+  $('payMode').value = d.payMode || 'UPI';
+  $('payRef').value = d.payRef || '';
+  $('notes').value = d.notes || '';
+  $('itemRows').innerHTML = '';
+  (d.items && d.items.length ? d.items : [{description:'Publishing services', qty:1, rate:0}])
+    .forEach(x => addItem(x.description, x.qty, x.rate));
+  showTab('create');
+  render();
+  toast('Document loaded. 📂', 'info', 2400);
+}
+
+function newDocument(clear=true){
+  $('docType').value = 'Invoice';
+  $('docNo').value = nextNumber();
+  $('docDate').value = dateToday();
+  $('dueDate').value = '';
+  $('customer').value = '';
+  $('phone').value = '';
+  $('email').value = '';
+  $('custAddress').value = '';
+  $('discount').value = 0;
+  $('paid').value = 0;
+  $('payMode').value = 'UPI';
+  $('payRef').value = '';
+  $('notes').value = 'Thank you for choosing Pinehill Publications.';
+  $('itemRows').innerHTML = '';
+  pdfCache = {sig:null, blob:null};
+  updatePdfStatus('idle');
+  addItem('Publishing services', 1, 0);
+  if(clear) toast('New document ready. 📝', 'success', 2400);
+  showTab('create');
+}
+
+function nextNumber(){
+  const y = new Date().getFullYear();
+  const n = records.filter(x => String(x.id).startsWith('PH-' + y + '-')).length + 1;
+  return 'PH-' + y + '-' + String(n).padStart(3, '0');
+}
+
+/* ============================================================
+   TABS
+   ============================================================ */
+function showTab(tab){
+  ['create','history','settings'].forEach(x => $(x + 'Tab').classList.toggle('hidden', x !== tab));
+  document.querySelectorAll('.tabs button[data-tab]').forEach(b =>
+    b.classList.toggle('active', b.dataset.tab === tab));
+  if(tab === 'history') renderHistory();
+  if(tab === 'settings') loadSettings();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ============================================================
+   HISTORY
+   ============================================================ */
+function renderHistory(){
+  const billed = records.filter(x => x.type !== 'Quotation').reduce((a,x) => a + (Number(x.total) || 0), 0);
+  const due    = records.reduce((a,x) => a + (Number(x.balance) || 0), 0);
+  $('statCount').textContent = records.length;
+  $('statBilled').textContent = money(billed);
+  $('statDue').textContent = money(due);
+
+  $('historyRows').innerHTML = records.slice().reverse().map(x => `
+    <tr>
+      <td><strong>${esc(x.id)}</strong></td>
+      <td>${esc(fmtDate(x.date))}</td>
+      <td>${esc(x.customer)}</td>
+      <td><span class="pill">${esc(x.type)}</span></td>
+      <td>${money(x.total)}</td>
+      <td class="${Number(x.balance) > 0 ? 'due' : 'clear'}">${money(x.balance)}</td>
+      <td class="row-actions">
+        <button class="secondary sm" data-id="${esc(x.id)}" onclick="loadDocument(this.dataset.id)">Open</button>
+        <button class="danger sm" data-id="${esc(x.id)}" onclick="deleteRecord(this.dataset.id)">Delete</button>
+      </td>
+    </tr>`).join('') || '<tr><td colspan="7" class="empty">No saved documents yet.</td></tr>';
+}
+
+function deleteRecord(id){
+  if(!confirm('Delete this saved document?')) return;
+  records = records.filter(x => x.id !== id);
+  localStorage.setItem(KEY, JSON.stringify(records));
+  renderHistory();
+  toast('Document deleted. 🗑️', 'info', 2600);
+}
+
+/* ============================================================
+   SETTINGS
+   ============================================================ */
+function persistSettings(){
+  try{
+    localStorage.setItem(SETTINGS, JSON.stringify({
+      name: settings.name, logo: settings.logo, address: settings.address,
+      phone: settings.phone, email: settings.email, website: settings.website,
+      logoUpload: settings.logoUpload || ''
+    }));
+  }catch(e){ toast('Could not store settings in this browser (storage full or blocked).', 'error', 6000); }
+}
+async function uploadLogo(input){
+  const f = input.files && input.files[0];
+  input.value = '';
+  if(!f) return;
+  if(!/^image\//.test(f.type)){ toast('Please choose an image file (PNG, JPG, WebP, SVG).', 'warn'); return; }
+  if(f.size > 4 * 1024 * 1024){ toast('Logo image is too large (max 4 MB).', 'warn'); return; }
+  try{
+    const raw = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(f); });
+    const img = await loadImage(raw, false);
+    const sc = Math.min(1, 700 / img.naturalWidth);
+    const cv = document.createElement('canvas');
+    cv.width = Math.max(1, Math.round(img.naturalWidth * sc)); cv.height = Math.max(1, Math.round(img.naturalHeight * sc));
+    cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+    settings.logoUpload = cv.toDataURL('image/png');
+    settings.logoDataUrl = null; settings.logoLoadedFor = null;
+    persistSettings();
+    await refreshLogo(); render(); schedulePrepare();
+    toast('Logo uploaded and embedded. It will appear in the PDF.', 'success');
+  }catch(e){ toast('That image could not be read. Please try another file.', 'error', 6000); }
+}
+async function clearUploadedLogo(){
+  settings.logoUpload = ''; settings.logoDataUrl = null; settings.logoLoadedFor = null;
+  persistSettings();
+  await refreshLogo(); render(); schedulePrepare();
+  toast('Uploaded logo removed. Using the logo URL again.', 'info');
+}
+async function saveSettings(){
+  settings = {
+    ...settings,
+    name: $('sName').value,
+    logo: $('sLogo').value,
+    address: $('sAddress').value,
+    phone: $('sPhone').value,
+    email: $('sEmail').value,
+    website: $('sWebsite').value
+  };
+  settings.logoDataUrl = null;
+  settings.logoLoadedFor = null;
+  persistSettings();
+  await refreshLogo();
+  render();
+  schedulePrepare();
+  toast('Business settings saved. ⚙️', 'success');
+}
+function loadSettings(){
+  $('sName').value = settings.name;
+  $('sLogo').value = settings.logo;
+  $('sAddress').value = settings.address;
+  $('sPhone').value = settings.phone;
+  $('sEmail').value = settings.email;
+  $('sWebsite').value = settings.website;
+}
+
+/* ============================================================
+   CSV EXPORT
+   ============================================================ */
+function exportCSV(){
+  const rows = [['Document No','Type','Date','Customer','Phone','Email','Address','Subtotal','Discount','Total','Paid','Balance','Payment Mode','Notes','Item Description','Quantity','Rate','Line Amount']];
+  records.forEach(d => {
+    if(!d.items || !d.items.length){
+      rows.push([d.id,d.type,d.date,d.customer,d.phone,d.email,d.address,d.subtotal,d.discount,d.total,d.paid,d.balance,d.payMode,d.notes,'','','','']);
+    } else {
+      d.items.forEach(x => rows.push([d.id,d.type,d.date,d.customer,d.phone,d.email,d.address,d.subtotal,d.discount,d.total,d.paid,d.balance,d.payMode,d.notes,x.description,x.qty,x.rate,x.qty*x.rate]));
+    }
+  });
+  const csv = rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n');
+  const blob = new Blob(['\ufeff' + csv], {type:'text/csv;charset=utf-8;'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Pinehill_Publications_Invoice_Backup_' + dateToday() + '.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('CSV backup downloaded. 📊', 'success');
+}
+
+/* ============================================================
+   PDF ENGINE (rewritten)
+   ------------------------------------------------------------
+   The old html2pdf.js / html2canvas pipeline photographed a
+   cloned DOM node that lived off-screen (left:-3000px) inside
+   html2pdf's own off-screen overlay, and "validated" the result
+   only by file size. A screenshot-based PDF can silently come
+   out blank (clipped / unrendered canvas, unloaded CORS image,
+   tainted canvas) and nothing in the browser tells you.
+
+   This engine does not screenshot anything. It reads the same
+   text the live preview shows, lays it out on A4 pages and
+   writes a real vector PDF (selectable text, repeating table
+   headers, page numbers) with a small built-in PDF writer.
+   No CDN library is needed, so there is nothing to fail to load.
+   Only the logo is an image, and it is optional.
+   ============================================================ */
+const PDF_W={
+  H:[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,761,556,500,222,556,333,1000,556,556,333,1000,667,333,1000,500,611,500,500,222,222,333,333,350,556,1000,333,1000,500,333,944,500,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500],
+  HB:[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,761,556,500,278,556,500,1000,556,556,333,1000,667,333,1000,500,611,500,500,278,278,500,500,350,556,1000,333,1000,556,333,944,500,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556],
+  TB:[250,333,555,500,500,1000,833,278,333,333,500,570,250,333,250,278,500,500,500,500,500,500,500,500,500,500,333,333,570,570,570,500,930,722,667,722,722,667,611,778,778,389,500,778,667,944,722,778,611,778,722,556,667,722,722,1000,722,722,667,333,278,333,581,500,333,500,556,444,556,444,333,500,556,278,333,556,278,833,556,500,556,556,444,389,333,556,500,722,500,500,444,394,220,394,520,761,500,500,333,500,500,1000,500,500,333,1000,556,333,1000,500,667,500,500,333,333,500,500,350,500,1000,333,1000,389,333,722,500,444,722,250,333,500,500,500,500,220,500,333,747,300,500,570,333,747,333,400,570,300,300,333,556,540,250,333,300,330,500,750,750,750,500,722,722,722,722,722,722,1000,722,667,667,667,667,389,389,389,389,722,722,778,778,778,778,778,570,778,722,722,722,722,722,611,556,500,500,500,500,500,500,722,444,444,444,444,444,278,278,278,278,500,556,500,500,500,500,500,570,500,556,556,556,556,500,556,500],
+  TI:[250,333,420,500,500,833,778,214,333,333,500,675,250,333,250,278,500,500,500,500,500,500,500,500,500,500,333,333,675,675,675,500,920,611,611,667,722,611,611,722,722,333,444,667,556,833,667,722,611,722,611,500,556,722,611,833,611,556,556,389,278,389,422,500,333,500,500,444,500,444,278,500,500,278,278,444,278,722,500,500,500,500,389,389,278,500,444,667,444,444,389,400,275,400,541,761,500,500,333,500,556,889,500,500,333,1000,500,333,944,500,556,500,500,333,333,556,556,350,500,889,333,980,389,333,667,500,389,556,250,389,500,500,500,500,275,500,333,760,276,500,675,333,760,333,400,675,300,300,333,500,523,250,333,300,310,500,750,750,750,500,611,611,611,611,611,611,889,667,611,611,611,611,333,333,333,333,722,667,722,722,722,722,722,675,722,722,722,722,722,556,611,500,500,500,500,500,500,500,667,444,444,444,444,444,278,278,278,278,500,500,500,500,500,500,500,675,500,500,500,500,500,444,500,444]
+};
+const RUP_W = 0.58;             /* width of the drawn rupee sign, in em */
+const CP1252 = {0x20AC:0x80,0x201A:0x82,0x0192:0x83,0x201E:0x84,0x2026:0x85,0x2020:0x86,0x2021:0x87,
+  0x02C6:0x88,0x2030:0x89,0x0160:0x8A,0x2039:0x8B,0x0152:0x8C,0x017D:0x8E,0x2018:0x91,0x2019:0x92,
+  0x201C:0x93,0x201D:0x94,0x2022:0x95,0x2013:0x96,0x2014:0x97,0x02DC:0x98,0x2122:0x99,0x0161:0x9A,
+  0x203A:0x9B,0x0153:0x9C,0x017E:0x9E,0x0178:0x9F};
+const PDF_FONT_NAMES = {H:'Helvetica', HB:'Helvetica-Bold', TB:'Times-Bold', TI:'Times-Italic'};
+const PDF_FONT_ORDER = ['H','HB','TB','TI'];
+const RASTER_CSS = {
+  H:  '"Helvetica Neue",Arial,"Liberation Sans","Noto Sans","Nirmala UI","Segoe UI",sans-serif',
+  HB: 'bold "Helvetica Neue",Arial,"Liberation Sans","Noto Sans","Nirmala UI","Segoe UI",sans-serif',
+  TB: 'bold Georgia,"Times New Roman","Noto Serif",serif',
+  TI: 'italic Georgia,"Times New Roman","Noto Serif",serif'
+};
+
+/* WinAnsi code for a character, or -1 when the standard PDF fonts cannot show it */
+function winCode(ch){
+  const c = ch.codePointAt(0);
+  if((c >= 32 && c <= 126) || (c >= 160 && c <= 255)) return c;
+  return CP1252[c] !== undefined ? CP1252[c] : -1;
+}
+/* Text with characters outside WinAnsi (e.g. Devanagari or Urdu names) is drawn
+   as a crisp image of the text so that nothing is ever dropped from the PDF. */
+function needsRaster(str){
+  for(const ch of str){
+    if(ch === '₹' || ch === ' ') continue;
+    if(winCode(ch) < 0) return true;
+  }
+  return false;
+}
+let _mctx = null;
+function measureCtx(){
+  if(!_mctx) _mctx = document.createElement('canvas').getContext('2d');
+  return _mctx;
+}
+function rasterFont(fk, size){
+  const css = RASTER_CSS[fk];
+  const m = css.match(/^(bold |italic )?(.*)$/);
+  return (m[1] || '') + size + 'px ' + m[2];
+}
+function textWidth(str, fk, size, cs, raster){
+  if(!str) return 0;
+  if(raster){
+    const ctx = measureCtx();
+    ctx.font = rasterFont(fk, 100);
+    return ctx.measureText(str).width * size / 100 + cs * [...str].length;
+  }
+  let w = 0;
+  for(const ch of str){
+    if(ch === '₹') w += size * RUP_W;
+    else { const c = winCode(ch); w += ((PDF_W[fk][(c < 0 ? 63 : c) - 32]) || 500) / 1000 * size; }
+    w += cs;
+  }
+  return w;
+}
+function hexRGB(hex){
+  const h = hex.replace('#','');
+  return [0,2,4].map(i => (parseInt(h.substr(i,2),16)/255).toFixed(3)).join(' ');
+}
+const N2 = v => (+v).toFixed(2);
+function pdfEscape(str){
+  let o = '';
+  for(const ch of str){
+    const c = winCode(ch);
+    const code = c < 0 ? 63 : c;
+    if(code === 40 || code === 41 || code === 92) o += '\\' + String.fromCharCode(code);
+    else if(code < 32 || code > 126) o += '\\' + code.toString(8).padStart(3,'0');
+    else o += String.fromCharCode(code);
+  }
+  return o;
+}
+function latin1Bytes(s){
+  const b = new Uint8Array(s.length);
+  for(let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i) & 255;
+  return b;
+}
+function b64ToBytes(b64){
+  const bin = atob(b64);
+  const b = new Uint8Array(bin.length);
+  for(let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
+  return b;
+}
+
+class PdfBuilder{
+  constructor(){
+    this.W = 595.28; this.H = 841.89;
+    this.pages = []; this.cur = null;
+    this.images = [];            /* {bytes,w,h} */
+    this.drawn = [];             /* every string that was put on a page (used for validation) */
+    this.glyphRuns = 0;
+    this.maxBottom = 0;
+  }
+  addPage(){ this.cur = []; this.pages.push(this.cur); return this.pages.length; }
+  usePage(i){ this.cur = this.pages[i]; }
+  rect(x, top, w, h, hex){
+    this.cur.push(`${hexRGB(hex)} rg ${N2(x)} ${N2(this.H-top-h)} ${N2(w)} ${N2(h)} re f`);
+    this.maxBottom = Math.max(this.maxBottom, top + h);
+  }
+  hline(x1, x2, top, lw, hex){
+    const y = N2(this.H - top);
+    this.cur.push(`${hexRGB(hex)} RG ${N2(lw)} w 0 J ${N2(x1)} ${y} m ${N2(x2)} ${y} l S`);
+  }
+  rupee(x, base, size, hex){
+    const X = v => N2(x + v * size), Y = v => N2(this.H - base + v * size);
+    this.cur.push(
+      `q ${hexRGB(hex)} RG ${N2(size*0.07)} w 1 J 1 j ` +
+      `${X(0.04)} ${Y(0.70)} m ${X(0.52)} ${Y(0.70)} l S ` +
+      `${X(0.04)} ${Y(0.54)} m ${X(0.52)} ${Y(0.54)} l S ` +
+      `${X(0.10)} ${Y(0.70)} m ${X(0.24)} ${Y(0.70)} l ` +
+      `${X(0.50)} ${Y(0.70)} ${X(0.50)} ${Y(0.38)} ${X(0.24)} ${Y(0.38)} c ` +
+      `${X(0.10)} ${Y(0.38)} l ${X(0.40)} ${Y(0)} l S Q`);
+  }
+  /* draw a run of text whose left edge is x and whose baseline is `base` (top-origin) */
+  run(str, x, base, o){
+    const fk = o.f, size = o.s, cs = o.cs || 0, hex = o.c;
+    if(!str) return;
+    this.drawn.push(str);
+    this.glyphRuns++;
+    this.maxBottom = Math.max(this.maxBottom, base + size * 0.25);
+    if(o.raster){ this.rasterRun(str, x, base, o); return; }
+    const fi = PDF_FONT_ORDER.indexOf(fk) + 1;
+    const parts = str.split('₹');
+    let cx = x;
+    parts.forEach((part, i) => {
+      if(i > 0){ this.rupee(cx, base, size, hex); cx += size * RUP_W + cs; }
+      if(part){
+        this.cur.push(`BT /F${fi} ${N2(size)} Tf ${hexRGB(hex)} rg ${N2(cs)} Tc ${N2(cx)} ${N2(this.H-base)} Td (${pdfEscape(part)}) Tj ET`);
+        cx += textWidth(part, fk, size, cs, false);
+      }
+    });
+  }
+  rasterRun(str, x, base, o){
+    const S = 4, size = o.s;
+    const wpt = textWidth(str, o.f, size, 0, true) + 2;
+    const hpt = size * 1.5;
+    const cv = document.createElement('canvas');
+    cv.width = Math.max(4, Math.ceil(wpt * S)); cv.height = Math.ceil(hpt * S);
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = o.c; ctx.font = rasterFont(o.f, size * S); ctx.textBaseline = 'alphabetic';
+    ctx.fillText(str, S, size * 1.15 * S);
+    const url = cv.toDataURL('image/jpeg', 0.92);
+    this.images.push({bytes: b64ToBytes(url.split(',')[1]), w: cv.width, h: cv.height});
+    const n = this.images.length;
+    const top = base - size * 1.15;
+    this.cur.push(`q ${N2(cv.width/S)} 0 0 ${N2(cv.height/S)} ${N2(x - 1)} ${N2(this.H - top - hpt)} cm /Im${n} Do Q`);
+  }
+  addJpeg(bytes, w, h){ this.images.push({bytes, w, h}); return this.images.length; }
+  drawImage(n, x, top, w, h){
+    this.cur.push(`q ${N2(w)} 0 0 ${N2(h)} ${N2(x)} ${N2(this.H - top - h)} cm /Im${n} Do Q`);
+    this.maxBottom = Math.max(this.maxBottom, top + h);
+  }
+  build(title){
+    const parts = []; let pos = 0;
+    const push = x => { const b = typeof x === 'string' ? latin1Bytes(x) : x; parts.push(b); pos += b.length; };
+    const nImg = this.images.length, nPg = this.pages.length;
+    const imgId = i => 8 + i, pageId = p => 8 + nImg + p * 2, contId = p => pageId(p) + 1;
+    const total = 8 + nImg + nPg * 2;
+    const offs = new Array(total).fill(0);
+    const obj = (id, body) => { offs[id] = pos; push(`${id} 0 obj\n`); body(); push('endobj\n'); };
+
+    push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+    obj(1, () => push('<< /Type /Catalog /Pages 2 0 R >>\n'));
+    obj(2, () => push(`<< /Type /Pages /Count ${nPg} /Kids [${this.pages.map((_, p) => pageId(p) + ' 0 R').join(' ')}] >>\n`));
+    PDF_FONT_ORDER.forEach((fk, i) => obj(3 + i, () =>
+      push(`<< /Type /Font /Subtype /Type1 /BaseFont /${PDF_FONT_NAMES[fk]} /Encoding /WinAnsiEncoding >>\n`)));
+    obj(7, () => push(`<< /Title (${pdfEscape(title)}) /Producer (Pinehill Invoice Studio) /Creator (Pinehill Invoice Studio) >>\n`));
+    this.images.forEach((im, i) => obj(imgId(i), () => {
+      push(`<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.bytes.length} >>\nstream\n`);
+      push(im.bytes); push('\nendstream\n');
+    }));
+    const fontRes = PDF_FONT_ORDER.map((_, i) => `/F${i+1} ${3+i} 0 R`).join(' ');
+    const imgRes = this.images.map((_, i) => `/Im${i+1} ${imgId(i)} 0 R`).join(' ');
+    this.pages.forEach((ops, p) => {
+      obj(pageId(p), () => push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${N2(this.W)} ${N2(this.H)}] ` +
+        `/Resources << /Font << ${fontRes} >> /XObject << ${imgRes} >> >> /Contents ${contId(p)} 0 R >>\n`));
+      const stream = ops.join('\n');
+      obj(contId(p), () => { push(`<< /Length ${stream.length} >>\nstream\n`); push(stream); push('\nendstream\n'); });
+    });
+    const xrefPos = pos;
+    let x = `xref\n0 ${total}\n0000000000 65535 f \n`;
+    for(let i = 1; i < total; i++) x += String(offs[i]).padStart(10, '0') + ' 00000 n \n';
+    push(x);
+    push(`trailer\n<< /Size ${total} /Root 1 0 R /Info 7 0 R >>\nstartxref\n${xrefPos}\n%%EOF\n`);
+    const out = new Uint8Array(pos); let o = 0;
+    parts.forEach(b => { out.set(b, o); o += b.length; });
+    return out;
+  }
+}
+
+/* ------------------------------------------------------------
+   Invoice model = exactly what the live preview currently shows
+   ------------------------------------------------------------ */
+function previewModel(){
+  render();
+  const rows = [...$('pItems').rows].filter(r => r.cells.length === 4).map(r => ({
+    desc: r.cells[0].textContent, qty: r.cells[1].textContent,
+    rate: r.cells[2].textContent, amount: r.cells[3].textContent
+  }));
+  const t = id => $(id).textContent;
+  return {
+    brand: $('pBrand').textContent,
+    type: t('pType'), no: t('pNo'), date: t('pDate'),
+    customer: t('pCustomer'), customerDetails: t('pCustomerDetails'),
+    fromName: $('pFromName').textContent,
+    fromAddress: t('pBusinessAddress'), fromContact: t('pBusinessContact'),
+    rows,
+    subtotal: t('pSubtotal'), discount: t('pDiscount'), total: t('pTotal'),
+    paid: t('pPaid'), balance: t('pBalance'),
+    words: t('pWords'), payment: t('pPayment'), notes: t('pNotes'),
+    thanks: $('pThanks').textContent
+  };
+}
+
+const C = {navy:'#101d35', gold:'#c7a45b', goldDark:'#96783e', tag:'#8b713d', ink:'#202938',
+           muted:'#687386', body:'#4c5869', words:'#596477', terms:'#667184', thanks:'#9a7a3e',
+           rule:'#e8ebf0', termRule:'#e6e9ef'};
+
+function wrapText(str, maxW, fk, size, cs){
+  const raster = needsRaster(str);
+  const w = s => textWidth(s, fk, size, cs, raster);
+  const lines = [];
+  String(str).split('\n').forEach(par => {
+    par = par.replace(/[\t\r]+/g, ' ');
+    if(!par.trim()){ lines.push(''); return; }
+    let cur = '';
+    par.split(/ +/).filter(Boolean).forEach(word => {
+      const trial = cur ? cur + ' ' + word : word;
+      if(w(trial) <= maxW){ cur = trial; return; }
+      if(cur){ lines.push(cur); cur = ''; }
+      if(w(word) <= maxW){ cur = word; return; }
+      /* a single word wider than the column: break it by characters */
+      let piece = '';
+      for(const ch of word){
+        if(w(piece + ch) > maxW && piece){ lines.push(piece); piece = ch; } else piece += ch;
+      }
+      cur = piece;
+    });
+    lines.push(cur);
+  });
+  return lines.map(s => ({s, raster: needsRaster(s)}));
+}
+function fitSize(str, fk, size, maxW, minSize, cs=0){
+  const raster = needsRaster(str);
+  while(size > minSize && textWidth(str, fk, size, cs, raster) > maxW) size -= 0.25;
+  return size;
+}
+
+function layoutInvoice(model, logo){
+  const pdf = new PdfBuilder();
+  if(logo) logo.n = pdf.addJpeg(logo.bytes, logo.w, logo.h);
+  const W = pdf.W, H = pdf.H, ML = 40, CW = W - 2 * ML, TOP = 40, BOTTOM = H - 52;
+  let y = TOP, inTable = false;
+  const cols = {desc: CW * 0.55}; cols.each = (CW - cols.desc) / 3;
+  const colRight = i => ML + cols.desc + cols.each * i;      /* right edge of qty(1)/rate(2)/amount(3) */
+
+  const draw = (s, x, base, o, align='left') => {
+    const raster = needsRaster(s);
+    const w = textWidth(s, o.f, o.s, o.cs || 0, raster);
+    const x0 = align === 'right' ? x - w : align === 'center' ? x - w / 2 : x;
+    pdf.run(s, x0, base, {...o, raster});
+  };
+  const baseIn = (top, lead, size) => top + (lead - size) / 2 + size * 0.8;
+
+  const tableHeader = () => {
+    pdf.rect(ML, y, CW, 22, C.navy);
+    const o = {f:'HB', s:7.5, c:'#ffffff', cs:0.4}, b = y + 14.2;
+    draw('DESCRIPTION', ML + 6, b, o);
+    draw('QTY', colRight(1) - 6, b, o, 'right');
+    draw('RATE', colRight(2) - 6, b, o, 'right');
+    draw('AMOUNT', colRight(3) - 6, b, o, 'right');
+    y += 22;
+  };
+  const newPage = () => {
+    pdf.addPage(); y = TOP;
+    if(pdf.pages.length > 1){
+      draw(model.brand, ML, y + 11, {f:'TB', s:11, c:C.navy});
+      draw(model.type + '  ·  ' + model.no, W - ML, y + 10.5, {f:'H', s:7.5, c:C.muted, cs:0.3}, 'right');
+      pdf.rect(ML, y + 17, CW, 1.4, C.gold);
+      y += 30;
+      if(inTable) tableHeader();
+    }
+  };
+  const ensure = h => { if(y + h > BOTTOM) newPage(); };
+  newPage();
+
+  /* ---------- page-1 header: logo + brand | title ---------- */
+  const logoBox = {w: 82.5, h: 57};
+  const top0 = y;
+  let brandX = ML;
+  const hasLogo = !!logo;
+  if(hasLogo){
+    const sc = Math.min(logoBox.w / logo.w, logoBox.h / logo.h);
+    const lw = logo.w * sc, lh = logo.h * sc;
+    pdf.drawImage(logo.n, ML + (logoBox.w - lw) / 2, top0 + (logoBox.h - lh) / 2, lw, lh);
+    brandX = ML + logoBox.w + 10;
+  }
+  const rightMax = CW * 0.46;
+  const titleSize = fitSize(model.type, 'TB', 19.5, rightMax, 11);
+  const leftAvail = CW - rightMax - 20 - (brandX - ML);
+  const brandSize = fitSize(model.brand, 'TB', 15.75, leftAvail, 9);
+  const blockH = hasLogo ? logoBox.h : 40;
+  draw(model.brand, brandX, top0 + blockH / 2 - 1, {f:'TB', s:brandSize, c:C.navy});
+  draw('BOOKS  ·  IDEAS  ·  KNOWLEDGE', brandX, top0 + blockH / 2 + 11, {f:'H', s:6.5, c:C.tag, cs:1.0});
+
+  let ty = top0;
+  draw(model.type, W - ML, ty + 19, {f:'TB', s:titleSize, c:C.navy}, 'right'); ty += 19;
+  wrapText(model.no, rightMax, 'H', 8.25, 0).forEach(l => { ty += 13; draw(l.s, W - ML, ty, {f:'H', s:8.25, c:C.muted}, 'right'); });
+  wrapText(model.date, rightMax, 'H', 8.25, 0).forEach(l => { ty += 12; draw(l.s, W - ML, ty, {f:'H', s:8.25, c:C.muted}, 'right'); });
+  y = Math.max(top0 + blockH, ty + 4) + 13.5;
+  pdf.rect(ML, y, CW, 2.25, C.gold); y += 2.25 + 16.5;
+
+  /* ---------- BILL TO / FROM ---------- */
+  const colW = (CW - 15) / 2;
+  const col = (kick, name, paras) => {
+    const items = [{t:kick, f:'HB', s:6.75, c:C.goldDark, cs:0.9, lead:10, gap:0}];
+    wrapText(name, colW, 'HB', 9.75, 0).forEach((l, i) => items.push({t:l.s, f:'HB', s:9.75, c:C.ink, lead:13, gap: i ? 0 : 5}));
+    paras.forEach(p => wrapText(p, colW, 'H', 8.25, 0).forEach((l, i) => items.push({t:l.s, f:'H', s:8.25, c:C.body, lead:13.2, gap: i ? 0 : 4})));
+    return items;
+  };
+  const left  = col('BILL TO', model.customer, [model.customerDetails]);
+  const right = col('FROM', model.fromName, [model.fromAddress, model.fromContact]);
+  const colH = c => c.reduce((a, it) => a + it.lead + it.gap, 0);
+  const drawCol = (c, x, y0) => {
+    let yy = y0;
+    c.forEach(it => { yy += it.gap; if(it.t) draw(it.t, x, baseIn(yy, it.lead, it.s), it); yy += it.lead; });
+    return yy;
+  };
+  const hMeta = Math.max(colH(left), colH(right));
+  if(y + hMeta > BOTTOM && hMeta < BOTTOM - TOP - 40){ newPage(); }
+  if(y + hMeta <= BOTTOM){
+    drawCol(left, ML, y); drawCol(right, ML + colW + 15, y); y += hMeta;
+  } else {   /* absurdly long details: stack both blocks and paginate line by line */
+    [left, right].forEach(c => c.forEach(it => {
+      ensure(it.lead + it.gap); y += it.gap;
+      if(it.t) draw(it.t, ML, baseIn(y, it.lead, it.s), it); y += it.lead;
+    }));
+  }
+  y += 16.5 - 6;
+
+  /* ---------- items table (header repeats on every page) ---------- */
+  y += 6; inTable = true;
+  ensure(22 + 40); tableHeader();
+  model.rows.forEach(r => {
+    const lead = 11.2, padV = 8.25;
+    const lines = wrapText(r.desc, cols.desc - 12, 'H', 8.25, 0);
+    const rh = lines.length * lead + padV * 2;
+    const usable = BOTTOM - TOP - 30 - 22;
+    const numO = (str, base, colIdx) => {
+      const s = fitSize(str, 'H', 8.25, cols.each - 12, 6);
+      draw(str, colRight(colIdx) - 6, base, {f:'H', s, c:C.ink}, 'right');
+    };
+    if(rh <= usable){
+      ensure(rh);
+      lines.forEach((l, i) => draw(l.s, ML + 6, baseIn(y + padV + i * lead, lead, 8.25), {f:'H', s:8.25, c:C.ink}));
+      const b = baseIn(y + padV, lead, 8.25);
+      numO(r.qty, b, 1); numO(r.rate, b, 2); numO(r.amount, b, 3);
+      y += rh;
+    } else {     /* one giant description: split it across pages line by line */
+      y += padV;
+      lines.forEach((l, i) => {
+        ensure(lead);
+        draw(l.s, ML + 6, baseIn(y, lead, 8.25), {f:'H', s:8.25, c:C.ink});
+        if(i === 0){ const b = baseIn(y, lead, 8.25); numO(r.qty, b, 1); numO(r.rate, b, 2); numO(r.amount, b, 3); }
+        y += lead;
+      });
+      y += padV;
+    }
+    pdf.rect(ML, y - 0.75, CW, 0.75, C.rule);
+  });
+  inTable = false;
+  y += 15;
+
+  /* ---------- totals + words + payment/notes + thanks: kept together when possible ---------- */
+  const wordsL = wrapText(model.words, CW, 'H', 7.5, 0);
+  const noteLines = wrapText(model.notes.replace(/\s+/g, ' ').trim(), CW, 'H', 7.5, 0);
+  const payL = wrapText(model.payment, CW, 'H', 7.5, 0);
+  const trows = [['Subtotal', model.subtotal], ['Discount', model.discount], ['Total', model.total, true],
+                 ['Amount received', model.paid], ['Balance due', model.balance]];
+  const hTotals = trows.reduce((a, r) => a + (r[2] ? 32 : 18.5), 0);
+  const hWords = 11 + wordsL.length * 11;
+  const termLines = 1 + payL.length + noteLines.length + 1 + 1;   /* heading, payment, notes, blank, GST */
+  const hTerms = 16.5 + 10 + termLines * 12;
+  const hThanks = 18 + 14;
+  const need = hTotals + hWords + hTerms + hThanks;
+  const together = need <= BOTTOM - TOP - 30;
+  if(together && y + need > BOTTOM) newPage();
+
+  const tx0 = ML + CW - 195;
+  trows.forEach(r => {
+    const grand = !!r[2], rh = grand ? 32 : 18.5;
+    ensure(rh);
+    if(grand){
+      pdf.rect(tx0, y + 5, 195, 1.5, C.gold);
+      const b = y + 5 + 12 + 13;
+      draw(r[0], tx0, b, {f:'HB', s:11.5, c:C.navy});
+      draw(r[1], tx0 + 195, b, {f:'HB', s:11.5, c:C.navy}, 'right');
+    } else {
+      const b = baseIn(y + 3, 12.5, 8.25);
+      draw(r[0], tx0, b, {f:'H', s:8.25, c:C.ink});
+      draw(r[1], tx0 + 195, b, {f:'HB', s:8.25, c:C.ink}, 'right');
+    }
+    y += rh;
+  });
+  y += 11;
+  wordsL.forEach(l => { ensure(11); draw(l.s, ML, baseIn(y, 11, 7.5), {f:'H', s:7.5, c:C.words}); y += 11; });
+  y += 16.5; ensure(10 + 12 * 2);
+  pdf.rect(ML, y, CW, 0.75, C.termRule); y += 10;
+  const termsOut = [[ 'Payment / Notes', 'HB' ]]
+    .concat(payL.map(l => [l.s, 'H'])).concat(noteLines.map(l => [l.s, 'H']))
+    .concat([['', 'H'], ['GST has not been charged on this document.', 'H']]);
+  termsOut.forEach(([s, f]) => { ensure(12); if(s) draw(s, ML, baseIn(y, 12, 7.5), {f, s:7.5, c:C.terms}); y += 12; });
+  y += 18; ensure(14);
+  draw(model.thanks, ML + CW / 2, baseIn(y, 14, 9.75), {f:'TI', s:9.75, c:C.thanks}, 'center');
+  y += 14;
+
+  /* ---------- page numbers ---------- */
+  const n = pdf.pages.length;
+  for(let i = 0; i < n; i++){
+    pdf.usePage(i);
+    draw(`Page ${i + 1} of ${n}  ·  ${model.brand}`, W / 2, H - 28, {f:'H', s:7, c:C.muted}, 'center');
+  }
+  return pdf;
+}
+
+/* ------------------------------------------------------------
+   Validation: a Blob existing is NOT proof of a good PDF
+   ------------------------------------------------------------ */
+function validatePdf(bytes, pdf, model){
+  const fail = m => { throw new Error('Generated PDF failed validation: ' + m); };
+  const head = String.fromCharCode(...bytes.slice(0, 8));
+  if(!head.startsWith('%PDF-1.')) fail('missing PDF header');
+  const tail = String.fromCharCode(...bytes.slice(Math.max(0, bytes.length - 12)));
+  if(!tail.includes('%%EOF')) fail('missing end-of-file marker');
+  const text = new TextDecoder('latin1').decode(bytes);
+  const sx = text.lastIndexOf('startxref');
+  const xrefPos = parseInt(text.slice(sx + 9).trim(), 10);
+  if(!(xrefPos > 0) || text.substr(xrefPos, 4) !== 'xref') fail('broken cross-reference table');
+  const m = text.substr(xrefPos).match(/^xref\n0 (\d+)\n/);
+  if(!m) fail('unreadable cross-reference table');
+  const count = +m[1], entries = text.substr(xrefPos + m[0].length, count * 20);
+  for(let i = 1; i < count; i++){
+    const off = parseInt(entries.substr(i * 20, 10), 10);
+    if(text.substr(off, String(i).length + 7) !== i + ' 0 obj\n') fail('object ' + i + ' is misplaced');
+  }
+  if(pdf.pages.length < 1) fail('no pages');
+  pdf.pages.forEach((ops, i) => { if(!ops.length) fail('page ' + (i + 1) + ' is empty'); });
+  if(pdf.glyphRuns < 10) fail('almost no text was drawn');
+  if(pdf.maxBottom > pdf.H) fail('content ran past the bottom of the page');
+  /* every word the preview shows must really have been placed on a page */
+  const drawnWords = new Set(pdf.drawn.join(' ').split(/\s+/).filter(Boolean));
+  const expect = [model.no, model.type, model.customer, model.customerDetails, model.subtotal, model.discount,
+                  model.total, model.paid, model.balance, model.words, model.payment, model.notes]
+    .concat(model.rows.flatMap(r => [r.desc, r.qty, r.rate, r.amount]));
+  const missing = [];
+  expect.forEach(e => String(e).split(/\s+/).filter(Boolean).forEach(w => { if(!drawnWords.has(w)) missing.push(w); }));
+  if(missing.length) fail('text missing from the PDF: ' + missing.slice(0, 5).join(', '));
+  if(!model.rows.length) fail('the invoice has no line items');
+}
+
+/* ------------------------------------------------------------
+   Logo handling (CORS-safe; the logo is optional for the PDF)
+   ------------------------------------------------------------ */
+function loadImage(src, cross, ms=7000){
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    if(cross) img.crossOrigin = 'anonymous';
+    const timer = setTimeout(() => { img.onload = img.onerror = null; reject(new Error('logo timeout')); }, ms);
+    img.onload  = () => { clearTimeout(timer); img.naturalWidth > 0 ? resolve(img) : reject(new Error('empty image')); };
+    img.onerror = () => { clearTimeout(timer); reject(new Error('logo failed to load')); };
+    img.src = src;
+  });
+}
+async function fetchLogoDataUrl(url){
+  if(!url) return null;
+  if(url.startsWith('data:')){
+    try{ await loadImage(url, false); return url; }catch(e){ return null; }
+  }
+  try{                                     /* 1) fetch with CORS */
+    const res = await fetch(url, {mode:'cors', cache:'force-cache'});
+    if(!res.ok) throw new Error('bad response');
+    const blob = await res.blob();
+    const dataUrl = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(blob); });
+    const img = await loadImage(dataUrl, false);
+    const cv = document.createElement('canvas'); cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+    cv.getContext('2d').drawImage(img, 0, 0);
+    return cv.toDataURL('image/png');
+  }catch(e){}
+  try{                                     /* 2) <img crossorigin> -> canvas */
+    const img = await loadImage(url, true);
+    const cv = document.createElement('canvas'); cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+    cv.getContext('2d').drawImage(img, 0, 0);
+    return cv.toDataURL('image/png');      /* throws if the canvas is tainted */
+  }catch(e){}
+  return null;
+}
+let logoToken = 0, logoInFlight = null;
+async function refreshLogo(){
+  const my = ++logoToken, url = settings.logo;
+  const p = (async () => {
+    const dataUrl = settings.logoUpload ? await fetchLogoDataUrl(settings.logoUpload) : await fetchLogoDataUrl(url);
+    if(my !== logoToken) return;
+    settings.logoDataUrl = dataUrl;
+    settings.logoLoadedFor = settings.logoUpload ? 'upload' : url;
+    settings.logoFailed = !dataUrl;
+    applyLogo();
+  })();
+  logoInFlight = p;
+  try{ await p; } finally { if(logoInFlight === p) logoInFlight = null; }
+}
+function ensureLogo(){
+  const want = settings.logoUpload ? 'upload' : settings.logo;
+  if(logoInFlight) return logoInFlight;
+  if(settings.logoLoadedFor === want) return Promise.resolve();
+  return refreshLogo();
+}
+function applyLogo(){
+  const src = settings.logoUpload || settings.logoDataUrl || settings.logo;
+  document.querySelectorAll('.brand img, .inv-top img, header img').forEach(img => {
+    if(img.getAttribute('src') !== src) img.src = src;
+    img.style.display = '';
+  });
+}
+async function logoForPdf(){
+  if(!settings.logoDataUrl) return null;
+  try{
+    const img = await loadImage(settings.logoDataUrl, false);
+    const sc = Math.min(1, 800 / img.naturalWidth);
+    const cv = document.createElement('canvas');
+    cv.width = Math.max(1, Math.round(img.naturalWidth * sc)); cv.height = Math.max(1, Math.round(img.naturalHeight * sc));
+    const ctx = cv.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(img, 0, 0, cv.width, cv.height);
+    return {bytes: b64ToBytes(cv.toDataURL('image/jpeg', 0.93).split(',')[1]), w: cv.width, h: cv.height};
+  }catch(e){ return null; }
+}
+
+/* ------------------------------------------------------------
+   Cache signature: everything that can change the document
+   ------------------------------------------------------------ */
+function hashStr(s){
+  let h = 2166136261;
+  for(let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h >>> 0).toString(16) + ':' + s.length;
+}
+const SIG_FIELDS = ['docType','docNo','docDate','dueDate','customer','phone','email','custAddress',
+                    'discount','paid','payMode','payRef','notes'];
+function docSignature(){
+  const f = {};
+  SIG_FIELDS.forEach(id => f[id] = $(id).value);
+  f.items = [...$('itemRows').rows].map(r => [r.querySelector('.desc').value, r.querySelector('.qty').value, r.querySelector('.rate').value]);
+  f.settings = [settings.name, settings.logo, settings.address, settings.phone, settings.email, settings.website];
+  f.logo = hashStr(settings.logoUpload || settings.logoDataUrl || '') + (settings.logoLoadedFor === (settings.logoUpload ? 'upload' : settings.logo) ? '' : '?');
+  return JSON.stringify(f);
+}
+
+/* ------------------------------------------------------------
+   Orchestration: one PDF job at a time, never stale
+   ------------------------------------------------------------ */
+let pdfCache = {sig:null, blob:null, name:null};
+let pdfJob = null, prepareTimer = null, actionBusy = false;
+
+const STATUS_TEXT = {
+  idle: '● Fill details to prepare PDF',
+  preparing: '<span class="spinner"></span> Preparing PDF…',
+  ready: '● PDF generated and validated',
+  error: '● PDF generation failed — use Print / Save PDF'
+};
+function updatePdfStatus(state, msg){
+  const el = $('pdfStatus');
+  el.className = 'pdf-status ' + state;
+  if(msg) el.textContent = '● ' + msg; else el.innerHTML = STATUS_TEXT[state] || STATUS_TEXT.idle;
+}
+function safeFileName(d){
+  return (String(d.id || 'Pinehill_Invoice').replace(/[^a-z0-9_-]/gi, '_') || 'Pinehill_Invoice') + '.pdf';
+}
+function pdfSupported(){
+  return typeof Blob !== 'undefined' && typeof Uint8Array !== 'undefined' && typeof TextDecoder !== 'undefined'
+      && !!document.createElement('canvas').getContext;
+}
+function formReady(){
+  const d = dataFromForm();
+  return !!d.customer.trim() && d.items.length > 0;
+}
+
+let logoWarnedFor = null;
+async function generatePdfNow(){
+  if(!pdfSupported()) throw new Error('This browser cannot create PDFs.');
+  await ensureLogo();
+  const logo = await logoForPdf();
+  const logoKey = (settings.logoUpload ? 'upload' : settings.logo) || '';
+  if(!logo && logoKey && logoWarnedFor !== logoKey){
+    logoWarnedFor = logoKey;
+    toast('Logo could not load. Generating the invoice without the logo.', 'warn', 5000);
+  }
+  const model = previewModel();
+  const pdf = layoutInvoice(model, logo);
+  const bytes = pdf.build(model.type + ' ' + model.no);
+  validatePdf(bytes, pdf, model);
+  return new Blob([bytes], {type:'application/pdf'});
+}
+
+/* Returns a PDF that matches the form RIGHT NOW. Concurrent callers share one job. */
+async function ensureFreshPdf(){
+  for(let attempt = 0; attempt < 4; attempt++){
+    const sig = docSignature();
+    if(pdfCache.blob && pdfCache.sig === sig) return pdfCache.blob;
+    if(pdfJob){ await pdfJob; continue; }
+    updatePdfStatus('preparing');
+    pdfJob = (async () => {
+      await ensureLogo();                     /* signature must be taken AFTER the logo state is final */
+      const mySig = docSignature();
+      const blob = await generatePdfNow();
+      if(docSignature() === mySig) pdfCache = {sig: mySig, blob, name: safeFileName(dataFromForm())};
+      /* else: the form changed while we were working - discard, the loop rebuilds */
+    })();
+    try{ await pdfJob; }
+    catch(err){ pdfCache = {sig:null, blob:null, name:null}; updatePdfStatus('error'); throw err; }
+    finally{ pdfJob = null; }
+  }
+  throw new Error('The invoice kept changing while the PDF was being prepared. Please try again.');
+}
+
+function schedulePrepare(delay = 900){
+  clearTimeout(prepareTimer);
+  if(!formReady()){ updatePdfStatus('idle'); return; }
+  if(pdfCache.blob && pdfCache.sig === docSignature()){ updatePdfStatus('ready'); return; }
+  if(pdfCache.blob) pdfCache = {sig:null, blob:null, name:null};        /* outdated: drop it immediately */
+  updatePdfStatus('preparing');
+  prepareTimer = setTimeout(async () => {
+    try{ await ensureFreshPdf(); if(formReady()) updatePdfStatus(pdfCache.sig === docSignature() ? 'ready' : 'preparing'); }
+    catch(err){ console.warn('PDF prepare failed:', err); updatePdfStatus('error'); }
+  }, delay);
+}
+
+/* ------------------------------------------------------------
+   Download (object URL kept alive long enough for slow devices)
+   ------------------------------------------------------------ */
+function downloadBlob(blob, name){
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name; a.rel = 'noopener'; a.style.display = 'none';
+  document.body.appendChild(a); a.click();
+  setTimeout(() => a.remove(), 0);
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+let lastActionEnd = 0, lastActionSig = null;
+async function withLock(fn){
+  if(actionBusy){ toast('Please wait — the previous PDF action is still running.', 'warn', 3000); return; }
+  /* swallow an accidental double-tap on an UNCHANGED document (no duplicate downloads);
+     an edited document is always processed */
+  if(Date.now() - lastActionEnd < 1000 && docSignature() === lastActionSig) return;
+  actionBusy = true;
+  try{ await fn(); } finally { actionBusy = false; lastActionEnd = Date.now(); lastActionSig = docSignature(); }
+}
+function pdfFailed(err){
+  console.error(err);
+  updatePdfStatus('error');
+  toast('PDF generation failed. Please use Print / Save PDF. (' + (err && err.message || err) + ')', 'error', 9000);
+}
+
+/* ============================================================
+   DOWNLOAD PDF
+   ============================================================ */
+async function downloadPDF(){
+  if(!formReady()){ toast('Enter the customer name and at least one item first.', 'warn'); return; }
+  await withLock(async () => {
+    try{
+      toast('Preparing PDF…', 'info', 2000);
+      const blob = await ensureFreshPdf();
+      updatePdfStatus('ready');
+      downloadBlob(blob, pdfCache.name || safeFileName(dataFromForm()));
+      toast('PDF generated and validated. Download started.', 'success', 5000);
+    }catch(err){ pdfFailed(err); }
+  });
+}
+const sharePDF = downloadPDF;   /* old name kept so nothing else breaks */
+
+/* ============================================================
+   WHATSAPP
+   ============================================================ */
+function customerWhatsAppNumber(){
+  let digits = $('phone').value.trim().replace(/\D/g, '');
+  if(digits.length === 10) digits = '91' + digits;
+  if(digits.length < 10 || digits.length > 15){
+    toast('Enter a valid WhatsApp number with country code. A 10-digit Indian mobile number is also accepted.', 'warn', 6000);
+    return null;
+  }
+  return digits;
+}
+
+function invoiceMessage(d){
+  const statusLine = d.balance <= 0
+    ? '🎉 *Status:* Fully Paid — Thank you!'
+    : `⏳ *Balance Due:* ${money(d.balance)}`;
+  return [
+    '📚 *PINEHILL PUBLICATIONS*',
+    '_Books · Ideas · Knowledge_',
+    '',
+    `🧾 *${String(d.type).toUpperCase()}*`,
+    '━━━━━━━━━━━━━━━━━━',
+    `📄 *Document No.:* ${d.id}`,
+    `🗓️ *Date:* ${fmtDate(d.date)}`,
+    '',
+    `👤 *Billed To:* ${d.customer}`,
+    '',
+    `💰 *Total Amount:* ${money(d.total)}`,
+    `✅ *Amount Received:* ${money(d.paid)}`,
+    statusLine,
+    `💳 *Payment Mode:* ${d.payMode}`,
+    '━━━━━━━━━━━━━━━━━━',
+    '',
+    `📎 Your ${String(d.type).toLowerCase()} PDF is attached for your records.`,
+    '',
+    '🙏 Thank you for choosing Pinehill Publications. We truly value your trust.',
+    '',
+    `🌐 ${settings.website}`,
+    `✉️ ${settings.email}`,
+    `📞 ${settings.phone}`,
+    '',
+    '*Pinehill Publications* ✨'
+  ].join('\n');
+}
+
+function reminderMessage(d){
+  return [
+    '📚 *PINEHILL PUBLICATIONS*',
+    '_Books · Ideas · Knowledge_',
+    '',
+    `Hello *${d.customer}*, 👋`,
+    '',
+    'This is a gentle reminder regarding the pending payment for your recent invoice. 🙏',
+    '',
+    '━━━━━━━━━━━━━━━━━━',
+    `🧾 *Document No.:* ${d.id}`,
+    `🗓️ *Invoice Date:* ${fmtDate(d.date)}`,
+    `💰 *Invoice Total:* ${money(d.total)}`,
+    `✅ *Amount Received:* ${money(d.paid)}`,
+    `⏳ *Balance Due:* ${money(d.balance)}`,
+    '━━━━━━━━━━━━━━━━━━',
+    '',
+    '💳 You may complete the payment via UPI or Bank Transfer at your convenience.',
+    '📩 Kindly share the payment reference once done so we can update our records.',
+    '',
+    'If you have already made the payment, please ignore this message. 🙏',
+    '',
+    'Thank you for your continued trust in Pinehill Publications. 📖',
+    '',
+    `🌐 ${settings.website}`,
+    `📞 ${settings.phone}`,
+    '',
+    '*Pinehill Publications* ✨'
+  ].join('\n');
+}
+
+function canShareFile(file){
+  try{ return !!(navigator.share && navigator.canShare && navigator.canShare({files:[file]})); }
+  catch(e){ return false; }
+}
+
+async function sendBillWhatsApp(){
+  const number = customerWhatsAppNumber();
+  if(!number) return;
+  if(!formReady()){ toast('Enter the customer name and at least one item first.', 'warn'); return; }
+  await withLock(async () => {
+    const d = dataFromForm();
+    const message = invoiceMessage(d);
+    const chatUrl = 'https://wa.me/' + number + '?text=' + encodeURIComponent(message);
+    const fresh = () => pdfCache.blob && pdfCache.sig === docSignature();
+
+    /* If the PDF is not ready yet we must generate it BEFORE sharing. Because that
+       is async, open the WhatsApp tab now (inside the click) in case we end up on the fallback path. */
+    let chatWin = null, usedGesture = false;
+    if(!fresh()){
+      chatWin = window.open('about:blank', '_blank');
+      if(chatWin){ try{ chatWin.document.write('<title>WhatsApp</title><body style="font-family:Arial;padding:32px;color:#101d35"><h3>Preparing your invoice PDF…</h3></body>'); }catch(e){} }
+    }
+    let blob;
+    try{
+      if(!fresh()) toast('Preparing PDF…', 'info', 2500);
+      blob = await ensureFreshPdf();
+      updatePdfStatus('ready');
+    }catch(err){
+      if(chatWin && !chatWin.closed) chatWin.close();
+      pdfFailed(err); return;
+    }
+    const name = pdfCache.name || safeFileName(d);
+    const file = new File([blob], name, {type:'application/pdf'});
+
+    if(canShareFile(file)){
+      try{
+        toast('Opening device sharing options.', 'info', 3000);
+        if(chatWin && !chatWin.closed) chatWin.close();
+        await navigator.share({files:[file], title: 'Pinehill Publications · ' + d.type, text: message});
+        toast('Share sheet completed. Please confirm in WhatsApp that the PDF was sent.', 'success', 6000);
+        return;
+      }catch(err){
+        if(err && err.name === 'AbortError'){ toast('Sharing cancelled. Nothing was sent.', 'info', 4000); return; }
+        if(err && err.name === 'NotAllowedError'){
+          /* the browser wants a fresh tap; the PDF is now cached so the next tap shares instantly */
+          toast('The PDF is ready. Tap “Send Bill on WhatsApp” once more to open sharing.', 'warn', 8000);
+          return;
+        }
+        console.warn('navigator.share failed:', err);
+        toast('Native sharing failed. Falling back to download + WhatsApp chat.', 'warn', 5000);
+      }
+    }
+    /* ---- Fallback: download the real PDF, open the chat with the message ---- */
+    downloadBlob(blob, name);
+    let opened = false;
+    if(chatWin && !chatWin.closed){ chatWin.location.href = chatUrl; opened = true; }
+    else { const w = window.open(chatUrl, '_blank'); opened = !!w; }
+    if(opened){
+      toast('Native sharing unavailable. The PDF was downloaded — please attach it manually in the WhatsApp chat, then press Send.', 'warn', 12000);
+    } else {
+      toast('PDF downloaded, but the browser blocked the WhatsApp tab. Allow pop-ups and tap the button again, then attach the PDF manually.', 'error', 12000);
+    }
+  });
+}
+
+/* ============================================================
+   PAYMENT REMINDER
+   ============================================================ */
+function sendPaymentReminder(){
+  const number = customerWhatsAppNumber();
+  if(!number) return;
+
+  const d = dataFromForm();
+  if(!d.customer.trim()){ toast('Enter the customer name first.', 'warn'); return; }
+  if(d.balance <= 0){ toast('This document has no pending balance — nothing to remind. ✅', 'warn', 5000); return; }
+
+  const msg = reminderMessage(d);
+  window.open('https://wa.me/' + number + '?text=' + encodeURIComponent(msg), '_blank');
+  toast('Payment reminder opened in WhatsApp. 🔔', 'success');
+}
+
+/* ============================================================
+   SEND BY EMAIL
+   ============================================================ */
+function isValidEmail(e){
+  return /^[^\s@,]+@[^\s@,]+\.[^\s@,]+$/.test(e.trim());
+}
+
+function openMailto(url){
+  const a = document.createElement('a');
+  a.href = url;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+async function copyToClipboard(text){
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  }catch(e){}
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  }catch(e){ return false; }
+}
+
+function buildEmailSubject(d){
+  return `${d.type} ${d.id} · Pinehill Publications`;
+}
+
+function buildEmailBody(d){
+  const L = [];
+  const hr = '─────────────────────────────';
+
+  L.push(`Dear ${d.customer || 'Customer'},`);
+  L.push('');
+  L.push('Greetings from Pinehill Publications.');
+  L.push('');
+  L.push(`Thank you for choosing Pinehill Publications. Please find your ${String(d.type).toLowerCase()} PDF attached to this email. A summary of the details is provided below for your reference.`);
+  L.push('');
+  L.push(hr);
+  L.push(`${String(d.type).toUpperCase()} SUMMARY`);
+  L.push(hr);
+  L.push(`Document No.  : ${d.id}`);
+  L.push(`Document Type : ${d.type}`);
+  L.push(`Date          : ${fmtDate(d.date)}`);
+  if(d.dueDate) L.push(`Due Date      : ${fmtDate(d.dueDate)}`);
+  L.push(`Payment Mode  : ${d.payMode}`);
+  if(d.payRef) L.push(`Reference     : ${d.payRef}`);
+  L.push('');
+  L.push('BILLED TO');
+  L.push(hr);
+  L.push(d.customer || '—');
+  if(d.address) L.push(d.address);
+  if(d.phone) L.push(`Phone : ${d.phone}`);
+  if(d.email) L.push(`Email : ${d.email}`);
+  L.push('');
+  L.push('ITEMS');
+  L.push(hr);
+  const shown = d.items.slice(0, 10);
+  if(shown.length){
+    shown.forEach((it, i) => {
+      L.push(`${i + 1}. ${it.description || 'Service'} — ${it.qty} × ${money(it.rate)} = ${money(it.qty * it.rate)}`);
+    });
+    if(d.items.length > shown.length){
+      L.push(`… and ${d.items.length - shown.length} more item(s) — see the attached PDF.`);
+    }
+  } else {
+    L.push('—');
+  }
+  L.push('');
+  L.push('PAYMENT SUMMARY');
+  L.push(hr);
+  L.push(`Subtotal        : ${money(d.subtotal)}`);
+  L.push(`Discount        : ${money(d.discount)}`);
+  L.push(`Total           : ${money(d.total)}`);
+  L.push(`Amount Received : ${money(d.paid)}`);
+  L.push(`Balance Due     : ${money(d.balance)}`);
+  L.push('');
+  L.push(`Amount in words : ${numberWords(Math.round(d.total))} rupees only.`);
+  L.push('');
+
+  if(d.notes && d.notes.trim()){
+    L.push('NOTES / TERMS');
+    L.push(hr);
+    L.push(d.notes.trim());
+    L.push('');
+  }
+
+  L.push('If you have any questions about this document, please reply to this email or contact us using the details below.');
+  L.push('');
+  L.push('Warm regards,');
+  L.push('');
+  L.push('Pinehill Publications');
+  L.push('Books · Ideas · Knowledge');
+  L.push(settings.address);
+  L.push(`📞 ${settings.phone}`);
+  L.push(`✉️ ${settings.email}`);
+  L.push(`🌐 ${settings.website}`);
+  L.push('');
+  L.push('GST has not been charged on this document. Pinehill Publications is not currently GST registered.');
+  return L.join('\r\n');
+}
+
+async function sendInvoiceEmail(){
+  const emailRaw = $('email').value.trim();
+  if(!emailRaw){ toast('Enter the customer email address first.', 'warn'); return; }
+
+  const recipients = emailRaw.split(',').map(s => s.trim()).filter(Boolean);
+  const bad = recipients.filter(e => !isValidEmail(e));
+  if(bad.length){ toast('Please enter a valid email address (e.g. name@example.com).', 'warn', 6000); return; }
+
+  if(!formReady()){ toast('Enter the customer name and at least one item first.', 'warn'); return; }
+
+  await withLock(async () => {
+    const d = dataFromForm();
+    const subject = buildEmailSubject(d);
+    const body    = buildEmailBody(d);
+    try{
+      toast('Preparing PDF…', 'info', 2500);
+      const blob = await ensureFreshPdf();
+      updatePdfStatus('ready');
+      downloadBlob(blob, pdfCache.name || safeFileName(d));
+      const copied = await copyToClipboard(`Subject: ${subject}\r\n\r\n${body}`);
+
+      const to = recipients.map(encodeURIComponent).join(',');
+      openMailto(`mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+
+      toast(
+        'PDF generated and validated. Download started and your mail app is opening. ' +
+        (copied ? 'The full email text was also copied to your clipboard. ' : '') +
+        'Attach the downloaded PDF manually, then press Send.',
+        'warn', 11000
+      );
+    }catch(err){ pdfFailed(err); }
+  });
+}
+
+/* ============================================================
+   EVENT WIRING + BOOT
+   ============================================================ */
+['docType','docNo','docDate','dueDate','customer','phone','email','custAddress',
+ 'discount','paid','payMode','payRef','notes'].forEach(id => {
+  $(id).addEventListener('input', touch);
+  $(id).addEventListener('change', touch);
+});
+
+$('docDate').value = dateToday();
+$('docNo').value = nextNumber();
+addItem('Publishing services', 1, 0);
+loadSettings();
+render();
+updatePdfStatus('idle');
+
+refreshLogo().then(() => {
+  render();
+  schedulePrepare(800);
+});
+
+document.addEventListener('visibilitychange', () => {
+  if(document.visibilityState === 'visible' && !pdfCache.blob) schedulePrepare(600);
+});
+</script>
+</body>
+</html>
